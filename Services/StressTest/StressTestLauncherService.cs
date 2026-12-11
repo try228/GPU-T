@@ -213,7 +213,7 @@ public static class StressTestLauncherService
 
         psi.ArgumentList.Add("-b");
         psi.ArgumentList.Add(backendId);
-        psi.ArgumentList.Add("--device");
+        psi.ArgumentList.Add("--gpu");
         psi.ArgumentList.Add(deviceIndex.ToString());
 
         if (extended)
@@ -222,7 +222,7 @@ public static class StressTestLauncherService
         if (!string.IsNullOrWhiteSpace(runtimePath))
         {
             psi.ArgumentList.Add("--runtime");
-            psi.ArgumentList.Add(runtimePath);
+            psi.ArgumentList.Add(Path.GetFileName(Path.GetDirectoryName(runtimePath) ?? runtimePath));
         }
 
         Process.Start(psi);
