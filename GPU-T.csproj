@@ -40,4 +40,13 @@
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Stresstest/**" />
+    <EmbeddedResource Remove="Stresstest/**" />
+    <None Remove="Stresstest/**" />
+  </ItemGroup>
+  <Target Name="BuildStressTestSidecar" AfterTargets="Build" Condition="Exists('Stresstest/GPU-T.Stresstest/GPU-T.Stresstest.csproj')">
+    <Exec Command="git -C Stresstest/GPU-T.Stresstest pull --ff-only origin main || true" IgnoreExitCode="true" />
+    <Exec Command="dotnet publish Stresstest/GPU-T.Stresstest/GPU-T.Stresstest.csproj -c Release -r linux-x64 -p:MSBuildEnableWorkloadResolver=false -o &quot;$(OutDir)&quot;" />
+  </Target>
 </Project>

@@ -118,6 +118,18 @@
                     <CheckBox IsChecked="{Binding IsUefiEnabled}" Classes="GpuZ"/>
                     <TextBlock Text="UEFI" Classes="CheckText"/>
                 </StackPanel>
+                <Button Classes="HeaderBtn"
+                        Width="24"
+                        Height="20"
+                        Margin="8,0,0,0"
+                        Padding="0"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        ToolTip.Tip="GPU Stress Test"
+                        Click="OnStressTestClick">
+                    <PathIcon Width="12" Height="12"
+                              Data="M 2,1 L 12,7 L 2,13 Z"/>
+                </Button>
             </StackPanel>
         </Grid>
 

@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GPU_T.Views.StressTestWindow"
+        Title="GPU-T Stress Test"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource SystemRegionBrush}">
+
+    <StackPanel Margin="16" Spacing="10">
+        <TextBlock Text="GPU Stress Test Configuration" FontSize="15" FontWeight="SemiBold"/>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Target GPU" FontSize="12"/>
+            <ComboBox x:Name="GpuCombo" HorizontalAlignment="Stretch" SelectionChanged="OnSelectionChanged"/>
+        </StackPanel>
+
+        <CheckBox x:Name="ExtendedCheck"
+                  Content="Extended APIs"
+                  IsCheckedChanged="OnExtendedChanged"/>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Graphics / Compute API" FontSize="12"/>
+            <ComboBox x:Name="ApiCombo" HorizontalAlignment="Stretch" SelectionChanged="OnApiChanged"/>
+        </StackPanel>
+
+        <StackPanel x:Name="TranslationPanel" Spacing="4" IsVisible="False">
+            <TextBlock Text="Translation Layer" FontSize="12"/>
+            <ComboBox x:Name="TranslationCombo" HorizontalAlignment="Stretch" SelectionChanged="OnTranslationChanged"/>
+        </StackPanel>
+
+        <StackPanel x:Name="RuntimePanel" Spacing="4" IsVisible="False">
+            <TextBlock Text="Proton / Wine Runtime" FontSize="12"/>
+            <ComboBox x:Name="RuntimeCombo" HorizontalAlignment="Stretch" SelectionChanged="OnSelectionChanged"/>
+        </StackPanel>
+
+        <TextBlock x:Name="StatusText"
+                   FontSize="11"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,0"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
+            <Button Content="Cancel" Width="80" Click="OnCancelClick"/>
+            <Button x:Name="StartButton" Content="Start" Width="90" Classes="accent" Click="OnStartClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
