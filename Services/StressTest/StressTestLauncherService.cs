@@ -203,7 +203,7 @@ public static class StressTestLauncherService
         return candidates.FirstOrDefault(File.Exists);
     }
 
-    public static void Launch(string executablePath, string backendId, int deviceIndex, string? runtimePath, bool extended)
+    public static void Launch(string executablePath, string backendId, string gpuSelector, string? runtimePath, bool extended)
     {
         var psi = new ProcessStartInfo
         {
@@ -214,7 +214,7 @@ public static class StressTestLauncherService
         psi.ArgumentList.Add("-b");
         psi.ArgumentList.Add(backendId);
         psi.ArgumentList.Add("--gpu");
-        psi.ArgumentList.Add(deviceIndex.ToString());
+        psi.ArgumentList.Add(gpuSelector);
 
         if (extended)
             psi.ArgumentList.Add("--extended");

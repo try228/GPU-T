@@ -74,10 +74,13 @@ public partial class StressTestWindow : Window
     private void RefreshRuntimesForTranslation()
     {
         var trans = TranslationCombo.SelectedItem as TranslationOption;
-        bool requireD7vk = trans?.RequiresD7vkProton == true;
-        var filtered = requireD7vk
-            ? _allRuntimes.Where(r => r.IsD7vkCapable).ToList()
-            : _allRuntimes;
+        var filtered = trans?.BackendId switch
+        {
+            "vkd3d_p" => _allRuntimes.Where(r => r.IsProton).ToList(),
+            "vkd3d" => _allRuntimes.Where(r => !r.IsProton).ToList(),
+            "dx7" => _allRuntimes.Where(r => r.IsD7vkCapable).ToList(),
+            _ => _allRuntimes
+        };
 
         RuntimeCombo.ItemsSource = filtered;
         RuntimeCombo.SelectedIndex = filtered.Count > 0 ? 0 : -1;
@@ -151,10 +154,13 @@ public partial class StressTestWindow : Window
             ? rt.Path
             : null;
 
-        int deviceIndex = Math.Max(0, GpuCombo.SelectedIndex);
+        var gpu = GpuCombo.SelectedItem as GpuListItem;
+        string gpuSelector = !string.IsNullOrWhiteSpace(gpu?.DisplayName)
+            ? gpu.DisplayName
+            : Math.Max(0, GpuCombo.SelectedIndex).ToString();
         bool extended = ExtendedCheck.IsChecked == true;
 
-        StressTestLauncherService.Launch(exe, backendId, deviceIndex, runtimePath, extended);
+        StressTestLauncherService.Launch(exe, backendId, gpuSelector, runtimePath, extended);
         Close();
     }
 }

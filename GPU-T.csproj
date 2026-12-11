@@ -48,5 +48,6 @@
   <Target Name="BuildStressTestSidecar" AfterTargets="Build" Condition="Exists('Stresstest/GPU-T.Stresstest/GPU-T.Stresstest.csproj')">
     <Exec Command="git -C Stresstest/GPU-T.Stresstest pull --ff-only origin main || true" IgnoreExitCode="true" />
     <Exec Command="dotnet publish Stresstest/GPU-T.Stresstest/GPU-T.Stresstest.csproj -c Release -r linux-x64 -p:MSBuildEnableWorkloadResolver=false -o &quot;$(OutDir)&quot;" />
+    <Exec Command="if command -v gh &gt;/dev/null 2&gt;&amp;1; then gh run download -R try228/GPU-T-API-Stress-Test -n GPU-T-D3DPayload-win-x64 -D &quot;$(OutDir)&quot; || true; gh run download -R try228/GPU-T-API-Stress-Test -n GPU-T-DX7Payload-win-x86 -D &quot;$(OutDir)&quot; || true; fi" IgnoreExitCode="true" />
   </Target>
 </Project>
